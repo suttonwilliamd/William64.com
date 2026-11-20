@@ -974,6 +974,121 @@ summary::marker {
 .memorial-support {
   border-top: 2px solid var(--accent);
 }
+
+/* Entropia field kit */
+.eu-hub {
+  --eu-amber: #f0cb8d;
+  --eu-line: #546052;
+  --eu-panel: #151d1c;
+}
+.eu-character { padding: clamp(1rem, 3vw, 2rem); background: var(--eu-panel); }
+.eu-panel-heading, .eu-join { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.eu-panel-heading .eyebrow, .eu-tools > .eyebrow { color: var(--eu-amber); margin-bottom: var(--space-2); }
+.eu-kit-tag {
+  border: 1px solid var(--eu-line);
+  border-radius: var(--radius-sm);
+  color: var(--eu-amber);
+  padding: var(--space-1) var(--space-3);
+  font-size: .875rem;
+}
+.eu-gear-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "left avatar right" "bottom bottom bottom";
+  gap: var(--space-4);
+  margin-block: var(--space-6) var(--space-4);
+  align-items: center;
+}
+.eu-avatar { grid-area: avatar; margin: 0; min-width: 0; text-align: center; }
+.eu-avatar-stage {
+  overflow: hidden;
+  border: 1px solid var(--eu-line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(0deg, #89a08b12 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #89a08b12 0 1px, transparent 1px 24px),
+    radial-gradient(ellipse at center, #293735, #101817 75%);
+}
+.eu-avatar-stage img { width: min(100%, 19rem); margin-inline: auto; }
+.eu-avatar figcaption, .eu-kit-meta { color: var(--muted); font-size: .875rem; margin-block: var(--space-2) 0; }
+.eu-gear-left { grid-area: left; }
+.eu-gear-right { grid-area: right; }
+.eu-gear-bottom { grid-area: bottom; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 33rem); justify-self: center; }
+.eu-gear-group { display: grid; gap: var(--space-3); min-width: 0; }
+.eu-gear-slot {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--eu-line);
+  border-radius: var(--radius-sm);
+  background: #192524;
+}
+.eu-slot-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--eu-line);
+  border-radius: var(--radius-sm);
+  background: #101817;
+  color: var(--eu-amber);
+}
+.eu-slot-role { margin: 0 0 var(--space-1); color: var(--eu-amber); font-size: .875rem; }
+.eu-slot-name { font-size: 1.05rem; overflow-wrap: anywhere; }
+.eu-slot-note { margin-top: var(--space-2); }
+.eu-kit-ready .eu-slot-note { display: none; }
+.eu-slot-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.eu-slot-active { border-color: var(--eu-amber); background: #26302b; }
+.eu-kit-detail {
+  min-height: 8rem;
+  padding: var(--space-4);
+  border: 1px solid var(--eu-line);
+  border-radius: var(--radius-sm);
+  background: #101817;
+}
+.eu-kit-detail .eyebrow { color: var(--eu-amber); margin-bottom: var(--space-1); }
+.eu-kit-detail h3 + p { margin-top: var(--space-2); }
+.eu-tools { margin-block: var(--space-12); }
+.eu-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.eu-tool { display: flex; flex-direction: column; align-items: flex-start; }
+.eu-tool h3 { margin-bottom: var(--space-3); }
+.eu-tool .btn { margin-top: auto; }
+.eu-join { margin-bottom: var(--space-12); }
+.eu-join h2 + p { margin-top: var(--space-2); }
+@media (max-width: 48rem) {
+  .eu-gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "avatar avatar" "left right" "bottom bottom";
+    align-items: start;
+    gap: var(--space-3);
+  }
+  .eu-avatar { width: min(100%, 20rem); justify-self: center; }
+  .eu-kit-ready .eu-slot-active .eu-slot-note { display: block; }
+  .eu-kit-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .eu-tool-grid { grid-template-columns: 1fr; }
+  .eu-join { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 25rem) {
+  .eu-panel-heading { align-items: flex-start; flex-direction: column; }
+  .eu-slot-name { font-size: .975rem; }
+}
+
 @media (min-width: 900px) {
   .sticky-card {
     position: sticky;

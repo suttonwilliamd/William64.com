@@ -241,3 +241,47 @@ test("populated blog templates preserve dates, articles beyond the old limit, ar
     populated.cleanup();
   }
 });
+
+test("Entropia hub keeps public gear notes and exact outbound links available without JavaScript", () => {
+  const dom = open("EU/index.html"), d = dom.window.document;
+  assert.equal(d.querySelector('link[rel="canonical"]').href, "https://william64.com/EU/");
+  assert.equal(d.querySelectorAll(".eu-slot-note").length, 6);
+  assert.match(d.querySelector(".eu-avatar figcaption").textContent, /not an in-game screenshot/i);
+  assert.ok(d.querySelector('a[href="https://github.com/suttonwilliamd/ped-hunter"]'));
+  assert.ok(d.querySelector('a[href="https://github.com/suttonwilliamd/entropia-quest-item-tracker"]'));
+  assert.equal(d.querySelector(".eu-join a").href,
+    "https://account.entropiauniverse.com/create-account?inviter=szer6423");
+  assert.match(d.querySelector(".eu-join").textContent, /referral link/i);
+  assert.equal(d.querySelectorAll(".eu-tool").length, 2);
+  dom.window.close();
+});
+
+test("Entropia gear slots give mouse, keyboard and tap equivalent ways to inspect details", () => {
+  const dom = open("EU/index.html"), d = dom.window.document;
+  dom.window.eval([...d.scripts].find(s => s.textContent.includes("[data-eu-kit]")).textContent);
+  const slots = [...d.querySelectorAll("[data-eu-slot]")];
+  const name = d.querySelector("[data-eu-detail-name]");
+  assert.ok(slots.every(s => !s.hidden));
+  assert.equal(d.querySelector("#eu-kit-detail").hidden, false);
+  slots[0].parentElement.dispatchEvent(new dom.window.Event("pointerenter"));
+  assert.equal(name.textContent, "Falcata");
+  assert.equal(slots[0].getAttribute("aria-pressed"), "false");
+  slots[0].parentElement.dispatchEvent(new dom.window.Event("pointerleave"));
+  assert.equal(name.textContent, "Pick a gear slot");
+  slots[1].focus();
+  assert.equal(name.textContent, "Adjusted Frontier Hunting Rifle");
+  slots[1].click();
+  assert.equal(slots[1].getAttribute("aria-pressed"), "true");
+  slots[2].focus();
+  assert.equal(name.textContent, "Adjusted Frontier First Aid Pack");
+  slots[2].blur();
+  assert.equal(name.textContent, "Adjusted Frontier Hunting Rifle");
+  slots[4].click();
+  assert.equal(name.textContent, "Maze Hammer");
+  assert.equal(slots[1].getAttribute("aria-pressed"), "false");
+  assert.equal(slots[4].getAttribute("aria-pressed"), "true");
+  slots[4].dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(name.textContent, "Pick a gear slot");
+  assert.equal(slots[4].getAttribute("aria-pressed"), "false");
+  dom.window.close();
+});

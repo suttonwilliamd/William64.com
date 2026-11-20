@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const groups = [
+  { side: "left", gear: [
+    { role: "Main hand", symbol: "sword", name: "Falcata", note: "My melee option. I use melee when the goal is building health, not just finishing a hunt faster." },
+    { role: "Ranged swap", symbol: "target", name: "Adjusted Frontier Hunting Rifle", note: "My ranged fallback for picking off targets or moving through a hunt faster." },
+  ] },
+  { side: "right", gear: [
+    { role: "Healing", symbol: "med", name: "Adjusted Frontier First Aid Pack", note: "My healing tool for longer fights. The tank setup is about staying in the fight without burning through PED." },
+    { role: "Armor goal", symbol: "shield", name: "Viceroy Armor", note: "An Arkadia armor project, not a claim that I already have the set. The item tracker started because the hand-ins are hard to keep straight." },
+  ] },
+  { side: "bottom", gear: [
+    { role: "Mobility swap", symbol: "stride", name: "Maze Hammer", note: "A favorite utility swap for running between fights. I switch back to a hunting weapon when I get there." },
+    { role: "Earned gear", symbol: "target", name: "Herman LAW-R Mark I", note: "A rifle I earned through play. It belongs in this kit for the story of getting it, not as a claim that it beats the Frontier for every hunt." },
+  ] },
+];
+const icons = {
+  sword: "M4 20l5-5m-3-3l6 6M8 14L19 3l2 2L10 16",
+  target: "M12 3v4m0 10v4M3 12h4m10 0h4M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0z",
+  med: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+  shield: "M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12zM12 7v9m-4-4h8",
+  stride: "M5 19l4-3 2-5m1-3l4 3 4 1m-9-1l4 4 1 5M6 12l4-3 2-1m3-5a2 2 0 1 1-4 0 2 2 0 0 1 4 0z",
+} as const;
+---
+<BaseLayout title="Entropia Universe | William64.com" description="William’s Entropia Universe field kit, tank goals, and two desktop tools for playing and tracking the game.">
+  <div class="eu-hub">
+    <PageHeader eyebrow="William64 / Game notebook" title="Entropia Universe"
+      description="I play mostly solo, build toward a tank, and make tools for the things I want the game to track better." />
+
+    <section class="eu-character card" aria-labelledby="eu-kit-title" data-eu-kit>
+      <div class="eu-panel-heading">
+        <div>
+          <p class="eyebrow">Character sheet</p>
+          <h2 id="eu-kit-title">My field kit</h2>
+        </div>
+        <span class="eu-kit-tag">Solo tank build</span>
+      </div>
+
+      <div class="eu-gear-grid">
+        <figure class="eu-avatar">
+          <div class="eu-avatar-stage">
+            <img src="/images/eu-avatar-silhouette.svg" alt="" width="336" height="356" />
+          </div>
+          <figcaption>Avatar illustration, not an in-game screenshot</figcaption>
+        </figure>
+
+        {groups.map(({side, gear}) => (
+          <div class:list={["eu-gear-group", `eu-gear-${side}`]}>
+            {gear.map(({role, symbol, name, note}) => (
+              <article class="eu-gear-slot">
+                <span class="eu-slot-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={icons[symbol as keyof typeof icons]} />
+                  </svg>
+                </span>
+                <p class="eu-slot-role" data-eu-label>{role}</p>
+                <h3 class="eu-slot-name" data-eu-name>{name}</h3>
+                <p class="eu-slot-note" data-eu-note>{note}</p>
+                <button type="button" class="eu-slot-button" data-eu-slot aria-label={`${role}: ${name}`} aria-pressed="false" aria-controls="eu-kit-detail" hidden></button>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="eu-kit-detail" id="eu-kit-detail" aria-live="polite" aria-atomic="true" hidden>
+        <p class="eyebrow" data-eu-detail-label>Loadout notes</p>
+        <h3 data-eu-detail-name>Pick a gear slot</h3>
+        <p data-eu-detail-note>Hover, focus or tap a slot to see where it fits in the build.</p>
+      </div>
+      <p class="eu-kit-meta">A hand-picked setup and gear goals, not a live inventory.</p>
+    </section>
+
+    <section class="eu-tools" aria-labelledby="eu-tools-title">
+      <p class="eyebrow">Desktop projects</p>
+      <h2 id="eu-tools-title">Tools I build for Entropia</h2>
+      <div class="eu-tool-grid">
+        <article class="card eu-tool">
+          <p class="eyebrow">Hunting and profession sessions</p>
+          <h3>PED Hunter</h3>
+          <p>A free, local-first tracker that turns the game’s chat log into sessions for loot, combat, crafting and skills. It helps me see what a run cost and what I got back.</p>
+          <a class="btn" href="https://github.com/suttonwilliamd/ped-hunter">PED Hunter source on GitHub</a>
+        </article>
+        <article class="card eu-tool">
+          <p class="eyebrow">Quest materials and hand-ins</p>
+          <h3>Entropia Quest Item Tracker</h3>
+          <p>A Windows app that compares an inventory export with quest requirements. It separates what I have, what I can refine, and what I still need, with a compact HUD. Viceroy Armor was the first quest.</p>
+          <a class="btn" href="https://github.com/suttonwilliamd/entropia-quest-item-tracker">Quest Item Tracker source on GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card eu-join" aria-labelledby="eu-join-title">
+      <div>
+        <h2 id="eu-join-title">Join Entropia</h2>
+        <p>This is my Entropia Universe referral link.</p>
+      </div>
+      <a class="btn btn-primary" href="https://account.entropiauniverse.com/create-account?inviter=szer6423">Create an Entropia account</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const kit = document.querySelector("[data-eu-kit]");
+    if (!kit) return;
+    const detail = kit.querySelector("#eu-kit-detail");
+    const label = detail.querySelector("[data-eu-detail-label]");
+    const name = detail.querySelector("[data-eu-detail-name]");
+    const note = detail.querySelector("[data-eu-detail-note]");
+    const initial = [label.textContent, name.textContent, note.textContent];
+    const slots = [...kit.querySelectorAll("[data-eu-slot]")];
+    let pinned = null, hovered = null, focused = null;
+    const render = () => {
+      const current = hovered || focused || pinned;
+      const fields = current
+        ? ["label", "name", "note"].map((key) =>
+            current.parentElement.querySelector("[data-eu-" + key + "]").textContent)
+        : initial;
+      for (const [element, value] of [[label, fields[0]], [name, fields[1]], [note, fields[2]]])
+        if (element.textContent !== value) element.textContent = value;
+      for (const slot of slots) {
+        slot.setAttribute("aria-pressed", String(slot === pinned));
+        slot.parentElement.classList.toggle("eu-slot-active", slot === current);
+      }
+    };
+    for (const slot of slots) {
+      const item = slot.parentElement;
+      item.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        hovered = slot; render();
+      });
+      item.addEventListener("pointerleave", () => {
+        if (hovered === slot) hovered = null;
+        render();
+      });
+      slot.addEventListener("focus", () => { focused = slot; render(); });
+      slot.addEventListener("blur", () => {
+        if (focused === slot) focused = null;
+        render();
+      });
+      slot.addEventListener("click", () => {
+        pinned = pinned === slot ? null : slot;
+        hovered = null; focused = null; render();
+      });
+      item.querySelector("[data-eu-note]").setAttribute("aria-hidden", "true");
+      slot.hidden = false;
+    }
+    kit.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        pinned = hovered = focused = null;
+        render();
+      }
+    });
+    detail.hidden = false;
+    kit.classList.add("eu-kit-ready");
+  })();
+</script>

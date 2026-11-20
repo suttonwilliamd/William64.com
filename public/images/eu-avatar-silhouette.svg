@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 356">
+  <defs>
+    <linearGradient id="armor" x2="1" y2="1"><stop stop-color="#516962"/><stop offset="1" stop-color="#263935"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#81938a"/><stop offset="1" stop-color="#344d49"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#7f9b8e" opacity=".36">
+    <circle cx="168" cy="150" r="105"/><circle cx="168" cy="150" r="130" stroke-dasharray="3 7"/>
+    <path d="M168 9v314M34 150h268M24 60v-22h22m244 0h22v22M24 281v22h22m244 0h22v-22"/>
+    <path d="M62 254h41m130 0h41M51 272h39m156 0h39"/>
+  </g>
+  <g stroke="#9fb4a3" stroke-width="1.3" stroke-linejoin="round">
+    <path fill="#243332" d="M129 145h78l8 24 48 16 29 32 18 108H26l18-108 29-32 48-16z"/>
+    <path fill="url(#armor)" d="M128 146l40 19 40-19 15 24-20 33-35 24-35-24-20-33z"/>
+    <path fill="url(#metal)" d="M70 183l47-13 17 31-16 30-62 13-17-22zM266 183l-47-13-17 31 16 30 62 13 17-22z"/>
+    <path fill="url(#armor)" d="M105 219l30-16 33 24 33-24 30 16-12 53-51 24-51-24z"/>
+    <path fill="#263b38" d="M117 273l51 23 51-23 17 52H100zM44 242l58-11 13 42-17 52H25zm248 0l-58-11-13 42 17 52h73z"/>
+    <path fill="url(#metal)" d="M124 76l25-18h38l25 18 11 39-10 32-24 28h-42l-24-28-10-32z"/>
+    <path fill="#172523" d="M118 112l28-18h44l28 18-6 18-27 6h-34l-27-6z"/>
+    <path fill="url(#armor)" d="M130 135l20 7 18 1 18-1 20-7-9 23-15 10h-28l-15-10z"/>
+    <path fill="none" opacity=".65" d="M147 77l9-7h24l9 7M63 212l45-18m120 0l45 18M54 264l43-12m142 0l43 12m-151-17l37 19 37-19M139 299l29 12 29-12"/>
+  </g>
+  <g fill="none" stroke="#f0cb8d" stroke-linecap="round">
+    <path stroke-width="2" d="M133 115l20-6h30l20 6"/>
+    <path d="M157 155h22m-31 82l20 10 20-10M60 204l13-5m190 0l13 5"/>
+  </g>
+  <path fill="#f0cb8d" d="M165 230h6v6h-6z"/>
+  <path stroke="#536e63" fill="none" d="M16 325h304"/>
+</svg>
