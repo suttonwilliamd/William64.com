@@ -3,6 +3,7 @@ import Layout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
+import { featuredRelease } from "../data/music";
 ---
 
 <Layout
@@ -22,6 +23,40 @@ import { projects } from "../data/projects";
       ><a class="text-link" href="/about/">A bit about me</a>
     </div>
   </PageHeader>
+  <section class="card release-feature" aria-labelledby="release-heading">
+    <img
+      class="release-cover"
+      src={featuredRelease.cover.src}
+      srcset={featuredRelease.cover.srcset}
+      sizes="(max-width: 680px) 88px, 168px"
+      width="640"
+      height="640"
+      alt={featuredRelease.cover.alt}
+      decoding="async"
+    />
+    <div class="release-body">
+      <p class="eyebrow">New music · {featuredRelease.label}</p>
+      <h2 id="release-heading">{featuredRelease.title}</h2>
+      <p class="release-artist">{featuredRelease.artist}</p>
+      <ul class="actions release-links" aria-label="Listen to Neon Lantern">
+        {
+          featuredRelease.listen.map((link, index) => (
+            <li>
+              <a
+                class:list={["btn", { "btn-primary": index === 0 }]}
+                href={link.url}
+              >
+                Listen on {link.service} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="small release-note">
+        More services will be linked here as each one publishes the track.
+      </p>
+    </div>
+  </section>
   <section aria-labelledby="featured-heading">
     <div class="section-heading">
       <h2 id="featured-heading">From the workshop</h2><a

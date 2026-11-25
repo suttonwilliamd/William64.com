@@ -135,6 +135,37 @@ test("the main content is useful without JavaScript and sensitive existing conte
   }
 });
 
+test("homepage features Neon Lantern with exact song links and no autoplaying media", () => {
+  const home = open("index.html"),
+    d = home.window.document;
+  const feature = d.querySelector(".release-feature");
+  assert.ok(feature, "The homepage should feature the release");
+  assert.equal(
+    feature.querySelector("h2").textContent.trim(),
+    "Neon Lantern (Extended Mix)",
+  );
+  assert.match(feature.textContent, /BitFlipper/);
+  assert.match(feature.textContent, /Cat Jams/);
+  const cover = feature.querySelector("img");
+  assert.match(cover.alt, /Neon Lantern/);
+  for (const candidate of cover.srcset.split(",")) {
+    const path = candidate.trim().split(/\s+/)[0];
+    assert.ok(existsSync(join(site.output, path)), `missing ${path}`);
+  }
+  assert.equal(d.querySelectorAll("iframe,audio,video,[autoplay]").length, 0);
+  // Song/video pages only: an artist or profile URL must never pass.
+  const exactSong =
+    /^https:\/\/(www\.youtube\.com\/watch\?v=[\w-]{11}|open\.spotify\.com\/track\/\w+|www\.tiktok\.com\/music\/[\w-]+-\d+|music\.apple\.com\/[a-z]{2}\/(song\/[^/]+\/\d+|album\/[^/]+\/\d+\?i=\d+)|www\.pandora\.com\/artist\/[^/]+\/[^/]+\/[^/]+\/\w+|soundcloud\.com\/[^/]+\/(?!(sets|tracks|albums|popular-tracks|reposts|likes)(\/|$))[^/?]+)$/;
+  const links = [...feature.querySelectorAll(".release-links a")];
+  assert.ok(
+    links.some(
+      (a) => a.href === "https://www.youtube.com/watch?v=yhaRUj6ylkk",
+    ),
+  );
+  for (const link of links) assert.match(link.href, exactSong);
+  home.window.close();
+});
+
 test("mobile navigation announces state, closes on Escape, and returns focus", () => {
   const dom = open("index.html"),
     d = dom.window.document;

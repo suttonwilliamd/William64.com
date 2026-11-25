@@ -118,6 +118,19 @@ keystroke. Back and Forward restore the controls and visible cards together.
 Clear filters is available for every active filter, not just zero results.
 Without JavaScript, all curated projects and source links remain available.
 
+### Music release card
+
+The homepage features BitFlipper — Neon Lantern (Extended Mix) on Cat Jams
+from `src/data/music.ts`. It links out only: no embedded player or autoplay.
+Add a Spotify, TikTok sound, Apple Music, Pandora or SoundCloud link only after
+that exact song page is live; never use an artist or profile URL. The site test
+rejects non-song URLs. Cover images in `public/images/music/` are resized WebP
+copies; the original artwork stays outside the repository.
+
+On Windows, run `npm test` with `TEMP`/`TMP` set to the long user path (not an
+8.3 `WILLIA~1` path); otherwise disposable test builds emit no CSS and the
+shared-stylesheet test fails, including on unchanged `origin/main`.
+
 ### Recovery and discovery verification (2026-10-31)
 
 - `npm ci --no-audit --no-fund` and one `npm run build` completed on Windows;

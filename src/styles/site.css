@@ -603,6 +603,46 @@ summary::marker {
 .outro .btn {
   flex-shrink: 0;
 }
+/* Homepage music release: compact card, links only, no embedded player. */
+.release-feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+  padding: var(--space-6);
+}
+.release-cover {
+  flex-shrink: 0;
+  width: 168px;
+  border-radius: var(--radius-sm);
+}
+.release-body {
+  min-width: 0;
+}
+.card .release-body .eyebrow {
+  margin-bottom: var(--space-2);
+}
+.card .release-body h2 {
+  margin-bottom: var(--space-1);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.release-artist {
+  margin-bottom: var(--space-4);
+  color: var(--muted);
+}
+.release-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.release-links li {
+  margin: 0;
+}
+.card .release-note {
+  margin: var(--space-4) 0 0;
+  color: var(--subtle);
+}
 /* Project showcase; the homepage uses the same component. */
 .project-list {
   display: grid;
@@ -1084,6 +1124,32 @@ summary::marker {
   }
   .memorial-portrait {
     max-width: 100%;
+  }
+  /* Cover beside the title; listening links use the full card width. */
+  .release-feature {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: start;
+    gap: 0 var(--space-4);
+    margin-bottom: var(--space-12);
+    padding: var(--space-4);
+  }
+  .release-body {
+    display: contents;
+  }
+  .release-cover {
+    grid-row: 1 / span 3;
+    width: 88px;
+  }
+  .release-links,
+  .card .release-note {
+    grid-column: 1 / -1;
+  }
+  .release-links {
+    margin-top: var(--space-4);
+  }
+  .card .release-body h2 {
+    font-size: 1.2rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
