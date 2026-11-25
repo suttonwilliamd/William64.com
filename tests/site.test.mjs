@@ -140,6 +140,7 @@ test("homepage features Neon Lantern with exact song links and no autoplaying me
     d = home.window.document;
   const feature = d.querySelector(".release-feature");
   assert.ok(feature, "The homepage should feature the release");
+  assert.equal(feature.id, "neon-lantern", "Keep the shareable /#neon-lantern anchor");
   assert.equal(
     feature.querySelector("h2").textContent.trim(),
     "Neon Lantern (Extended Mix)",
