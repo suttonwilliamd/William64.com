@@ -131,6 +131,27 @@ On Windows, run `npm test` with `TEMP`/`TMP` set to the long user path (not an
 8.3 `WILLIA~1` path); otherwise disposable test builds emit no CSS and the
 shared-stylesheet test fails, including on unchanged `origin/main`.
 
+### Neon Lantern release (2026-11-25)
+
+Live was `aaron-20261121T040855Z-eu-lowercase-alias-ee73fdec`, built from
+`ee73fde` plus EU work not yet in `origin/main`, so a full build from this
+branch would have removed `/EU` and `/eu`. Instead
+`aaron-20261125T223859Z-neon-lantern-1b1c744-on-ee73fdec` is a server-side
+`cp -a` of that release plus a four-file overlay: the homepage (the live page
+plus only the feature section, proven byte-for-byte), a homepage-only
+stylesheet that is the live CSS plus the feature rules, and two covers. The
+other 36 files matched the live manifest exactly before the atomic switch.
+Roll back by pointing `dist` at the previous release. The next full release must
+be built from source containing both the EU work and this feature.
+
+Release hazards found:
+
+- Windows checkouts are case-insensitive. `/EU/index.html` and `/eu/index.html`
+  collide, so never copy, archive or build a release on Windows that must hold
+  both. Assemble such releases on Garfield and verify a server-side manifest.
+- Cloudflare caches 404s (default three minutes). Do not request a new asset's
+  public URL before it is published.
+
 ### Recovery and discovery verification (2026-10-31)
 
 - `npm ci --no-audit --no-fund` and one `npm run build` completed on Windows;
