@@ -1,0 +1,64 @@
+---
+import Layout from "../../../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../../../components/pebble/RepoBar.astro";
+import TreeTable from "../../../../../components/pebble/TreeTable.astro";
+import {
+  repo,
+  latest,
+  trees,
+  commitUrl,
+  treeUrl,
+  type Commit,
+} from "../../../../../lib/pebble";
+
+export function getStaticPaths() {
+  return repo.commits.flatMap((commit) =>
+    [...trees(commit).keys()].map((dir) => ({
+      params: { path: dir ? `${commit.short}/${dir}` : commit.short },
+      props: { commit, dir },
+    })),
+  );
+}
+const { commit, dir } = Astro.props as { commit: Commit; dir: string };
+const parts = dir ? dir.split("/") : [];
+---
+
+<Layout
+  title={`${dir || "Files"} at ${commit.short} · ${repo.name} · Pebble demo | William64.com`}
+  description={`Files of the fictional demo repository ${repo.name} at commit ${commit.short}.`}
+>
+  <RepoBar tab="files" />
+  <h1>{dir || repo.name} <span class="pb-meta">at <code>{commit.short}</code></span></h1>
+  {
+    commit.short !== latest().short && (
+      <p class="pb-note">
+        You are viewing an older revision.{" "}
+        <a href={treeUrl(latest().short)}>Go to the latest</a>.
+      </p>
+    )
+  }
+  <section class="pb-latest" aria-label="Commit">
+    <a class="pb-subject" href={commitUrl(commit.short)}>{commit.subject}</a>
+    <div class="pb-meta">
+      {commit.author} · {commit.when} · <code>{commit.short}</code>
+    </div>
+  </section>
+  <nav class="pb-path" aria-label="Path">
+    <a href={treeUrl(commit.short)}>{repo.name}</a>
+    {
+      parts.map((name, i) => (
+        <>
+          <span aria-hidden="true">/</span>
+          {i === parts.length - 1 ? (
+            <strong>{name}</strong>
+          ) : (
+            <a href={treeUrl(commit.short, parts.slice(0, i + 1).join("/"))}>
+              {name}
+            </a>
+          )}
+        </>
+      ))
+    }
+  </nav>
+  <TreeTable commit={commit} dir={dir} />
+</Layout>

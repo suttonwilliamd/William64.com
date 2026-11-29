@@ -1,0 +1,91 @@
+---
+import Layout from "../../../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../../../components/pebble/RepoBar.astro";
+import {
+  repo,
+  commitUrl,
+  treeUrl,
+  blobUrl,
+  type Commit,
+} from "../../../../../lib/pebble";
+
+export function getStaticPaths() {
+  return repo.commits.map((c) => ({ params: { id: c.short }, props: { c } }));
+}
+const { c } = Astro.props as { c: Commit };
+const parentShort = c.parent?.slice(0, 12);
+---
+
+<Layout
+  title={`${c.subject} · ${repo.name} · Pebble demo | William64.com`}
+  description={`Commit ${c.short} of the fictional demo repository ${repo.name}: ${c.subject}`}
+>
+  <RepoBar tab="history" />
+  <article class="pb-commit">
+    <h1>{c.subject}</h1>
+    <dl>
+      <dt>Demo ID</dt><dd><code>{c.id}</code></dd>
+      <dt>Author</dt><dd>{c.author}</dd>
+      <dt>Date</dt><dd>{c.date}</dd>
+      <dt>Parent</dt><dd>
+        {
+          parentShort ? (
+            <a href={commitUrl(parentShort)}>
+              <code>{parentShort}</code>
+            </a>
+          ) : (
+            "none (first commit)"
+          )
+        }
+      </dd>
+      <dt>Files</dt><dd><a href={treeUrl(c.short)}>Browse this revision</a></dd>
+    </dl>
+    <p class="pb-message">{c.body}</p>
+    <h2>
+      {c.changes.length} changed file{c.changes.length === 1 ? "" : "s"}
+    </h2>
+    <ul class="pb-files">
+      {
+        c.changes.map((ch, i) => (
+          <li>
+            <span class={`pb-st pb-st-${ch.status}`}>{ch.status}</span>{" "}
+            <a href={`#f${i}`}>{ch.path}</a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      c.changes.map((ch, i) => (
+        <section class="pb-diff" id={`f${i}`}>
+          <h3>
+            <span class={`pb-st pb-st-${ch.status}`}>{ch.status}</span>
+            <code>{ch.path}</code>
+            {ch.status !== "deleted" && (
+              <a class="pb-links" href={blobUrl(c.short, ch.path)}>
+                view file
+              </a>
+            )}
+          </h3>
+          <div class="pb-code">
+            <table>
+              {ch.hunks.map((h) => (
+                <>
+                  <tr class="hunk">
+                    <td colspan="3">{h.header}</td>
+                  </tr>
+                  {h.rows.map(([k, n, t]) => (
+                    <tr class={k === "+" ? "add" : k === "-" ? "del" : undefined}>
+                      <td class="n">{n}</td>
+                      <td class="s">{k}</td>
+                      <td class="t">{t}</td>
+                    </tr>
+                  ))}
+                </>
+              ))}
+            </table>
+          </div>
+        </section>
+      ))
+    }
+  </article>
+</Layout>

@@ -1,0 +1,68 @@
+---
+import Layout from "../../../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../../../components/pebble/RepoBar.astro";
+import {
+  repo,
+  commitUrl,
+  treeUrl,
+  size,
+  bytes,
+  type Commit,
+} from "../../../../../lib/pebble";
+
+export function getStaticPaths() {
+  return repo.commits.flatMap((commit) =>
+    Object.keys(commit.snapshot).map((path) => ({
+      params: { path: `${commit.short}/${path}` },
+      props: { commit, path },
+    })),
+  );
+}
+const { commit, path } = Astro.props as { commit: Commit; path: string };
+const text = commit.snapshot[path];
+const lines = text.replace(/\n$/, "").split("\n");
+const parts = path.split("/");
+---
+
+<Layout
+  title={`${path} · ${repo.name} · Pebble demo | William64.com`}
+  description={`${path} in the fictional demo repository ${repo.name}, at commit ${commit.short}.`}
+>
+  <RepoBar tab="files" />
+  <h1>{parts.at(-1)}</h1>
+  <nav class="pb-path" aria-label="Path">
+    <a href={treeUrl(commit.short)}>{repo.name}</a>
+    {
+      parts.slice(0, -1).map((name, i) => (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={treeUrl(commit.short, parts.slice(0, i + 1).join("/"))}>
+            {name}
+          </a>
+        </>
+      ))
+    }
+    <span aria-hidden="true">/</span><strong>{parts.at(-1)}</strong>
+  </nav>
+  <div class="pb-fileinfo">
+    <span>{size(bytes(text))}</span>
+    <span>{lines.length} lines</span>
+    <span class="pb-badge">
+      at <a href={commitUrl(commit.short)}><code>{commit.short}</code></a>
+    </span>
+  </div>
+  <div class="pb-code">
+    <table>
+      {
+        lines.map((l, i) => (
+          <tr id={`L${i + 1}`}>
+            <td class="n">
+              <a href={`#L${i + 1}`}>{i + 1}</a>
+            </td>
+            <td class="t">{l}</td>
+          </tr>
+        ))
+      }
+    </table>
+  </div>
+</Layout>

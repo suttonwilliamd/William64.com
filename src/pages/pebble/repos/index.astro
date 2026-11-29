@@ -1,0 +1,34 @@
+---
+import Layout from "../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../components/pebble/RepoBar.astro";
+import { repos, latest } from "../../../lib/pebble";
+---
+
+<Layout
+  title="Repositories · Pebble demo | William64.com"
+  description="A read-only Pebble repository browser with a small fictional demo repository. No sign-in, nothing to change."
+>
+  <RepoBar />
+  <h1>Repositories</h1>
+  <p class="pb-note">
+    A preview of how Pebble history could be browsed on the web: static,
+    read-only pages with no accounts or sign-in. The only repository here is
+    a small fictional demo, written for this page.
+  </p>
+  <div class="grid grid-two">
+    {
+      repos.map((r) => (
+        <a class="card link-card" href={`${r.base}/`}>
+          <span class="eyebrow">Demo repository</span>
+          <h2>{r.name}</h2>
+          <p>{r.description}</p>
+          <ul class="pb-stats" aria-label={`${r.name} at a glance`}>
+            <li>{r.commits.length} commits</li>
+            <li>{Object.keys(latest().snapshot).length} files</li>
+            <li>updated {latest().when}</li>
+          </ul>
+        </a>
+      ))
+    }
+  </div>
+</Layout>

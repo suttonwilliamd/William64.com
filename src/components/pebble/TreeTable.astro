@@ -1,0 +1,53 @@
+---
+// File listing for one directory of one demo revision.
+import { trees, treeUrl, blobUrl, size, type Commit } from "../../lib/pebble";
+interface Props {
+  commit: Commit;
+  dir?: string;
+}
+const { commit, dir = "" } = Astro.props;
+const t = trees(commit).get(dir)!;
+const parent = dir.split("/").slice(0, -1).join("/");
+---
+
+<table class="pb-table">
+  <thead>
+    <tr><th scope="col">Name</th><th scope="col" class="pb-num">Size</th></tr>
+  </thead>
+  <tbody>
+    {
+      dir && (
+        <tr>
+          <td>
+            <a class="pb-dir" href={treeUrl(commit.short, parent)}>
+              ..
+            </a>
+          </td>
+          <td />
+        </tr>
+      )
+    }
+    {
+      t.dirs.map((d) => (
+        <tr>
+          <td>
+            <a class="pb-dir" href={treeUrl(commit.short, d)}>
+              {d.split("/").at(-1)}/
+            </a>
+          </td>
+          <td />
+        </tr>
+      ))
+    }
+    {
+      t.files.map((f) => (
+        <tr>
+          <td>
+            <a href={blobUrl(commit.short, f.path)}>{f.name}</a>
+          </td>
+          <td class="pb-num">{size(f.size)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

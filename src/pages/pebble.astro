@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// Each item matches the help text of the native build measured on 2026-11-27.
+const today = [
+  [
+    "Commit, history, diff",
+    "init, add, commit, status, log, show and diff, with complete ordered-parent history and exact file revisions.",
+  ],
+  [
+    "Branches and restores",
+    "Branch and checkout refuse to overwrite tracked changes. restore discards only the edits you name, optionally from an earlier revision.",
+  ],
+  [
+    "Interruption recovery",
+    "Checkout and restore record their intent durably, and pebble recover resumes one that was interrupted.",
+  ],
+  [
+    "Integrity and backups",
+    "fsck verifies every stored object and reference. A bundle archives committed history, and bundle restore verifies it into a fresh folder.",
+  ],
+];
+---
+
+<Layout
+  title="Pebble — experimental version control, measured honestly | William64.com"
+  description="Pebble is an experimental, local-first version control system. What it does today, how it measured against Git, and a read-only demo repository browser."
+>
+  <PageHeader
+    eyebrow="Project notebook / Pebble"
+    title="Version control, rebuilt from the ground up."
+    description="Pebble is an experimental, local-first version control system written from scratch. Today it is an early tool for one person's machine. Binary-first storage and speed are what it is aiming for, not things it can claim yet."
+  >
+    <div class="actions">
+      <a class="btn btn-primary" href="/pebble/repos/"
+        >Open the demo dashboard <span aria-hidden="true">→</span></a
+      ><a class="btn" href="https://github.com/suttonwilliamd/pebble"
+        >Source on GitHub <span aria-hidden="true">↗</span></a
+      ><a class="text-link" href="#measured">How it compares today</a>
+    </div>
+  </PageHeader>
+
+  <section class="section" aria-labelledby="today-heading">
+    <div class="section-heading">
+      <h2 id="today-heading">What it does today</h2><p>
+        From the command-line build measured below.
+      </p>
+    </div>
+    <div class="grid grid-two">
+      {
+        today.map(([title, body]) => (
+          <article class="card">
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="measured" aria-labelledby="measured-heading">
+    <div class="section-heading">
+      <h2 id="measured-heading">Measured against Git, honestly</h2><p>
+        One synthetic 20-revision replay on one Windows PC, 27 November 2026.
+      </p>
+    </div>
+    <div class="pb-compare">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Job</th><th scope="col">Git</th><th scope="col"
+              >Pebble</th
+            ><th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Stage + commit (median of 20)</th><td>0.363 s</td><td
+              >20.931 s</td
+            ><td>Git, 57.7× faster</td>
+          </tr>
+          <tr>
+            <th scope="row">Switch to an older revision (median of 4)</th><td
+              >0.183 s</td
+            ><td>284.902 s</td><td>Git, about 1,560× faster</td>
+          </tr>
+          <tr>
+            <th scope="row">History metadata before <code>git gc</code></th><td
+              >25.0 MB</td
+            ><td>2.1 MB</td><td>Pebble, 91% fewer bytes</td>
+          </tr>
+          <tr>
+            <th scope="row">History metadata after <code>git gc</code></th><td
+              >1.3 MB</td
+            ><td>2.1 MB</td><td>Git, 38% fewer bytes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The test files were audio, an image, a script and text. That is one
+      small sample, not a general verdict. Speed is the largest gap; the next
+      measurement profiles a slow checkout phase by phase.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="demo-heading">
+    <div class="section-heading">
+      <h2 id="demo-heading">A read-only repository browser</h2>
+    </div>
+    <div class="card pb-browse">
+      <div>
+        <h3>Browse a demo repository</h3>
+        <p>
+          Static, read-only pages: files, history and line-by-line changes,
+          with no accounts, no sign-in and nothing that can write. The
+          repository shown is a small fictional sample written for this
+          page, not real project history.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/pebble/repos/demo-garden-log/"
+          >Open the demo</a
+        ><a class="btn" href="/pebble/repos/demo-garden-log/commits/">History</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="limits-heading">
+    <div class="section-heading">
+      <h2 id="limits-heading">Limits and what comes next</h2>
+    </div>
+    <div class="grid grid-two">
+      <article class="card">
+        <h3>Know before you rely on it</h3>
+        <ul class="pb-bullets">
+          <li>
+            Sync between machines for the current format isn't implemented
+            yet. push and fetch only handle the older format.
+          </li>
+          <li>
+            Recovery has been tested against interrupted processes, not real
+            power loss.
+          </li>
+          <li>
+            It's experimental: keep backups, and keep Git or another system of
+            record for anything important.
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Goals, in order <span class="pb-badge">not shipped yet</span></h3>
+        <ul class="pb-bullets">
+          <li>
+            Native sync: clone, fetch and push, with resumable large-file
+            transfer.
+          </li>
+          <li>
+            A private single-owner host, with the browser behind a login and
+            whole-host backups.
+          </li>
+          <li>Then accounts, access control and protected branches.</li>
+          <li>Then collaborative reviews.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</Layout>

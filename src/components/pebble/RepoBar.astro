@@ -1,0 +1,44 @@
+---
+// Breadcrumbs, demo label and view tabs for the read-only Pebble browser.
+import { repo } from "../../lib/pebble";
+interface Props {
+  tab?: "files" | "history";
+}
+const { tab } = Astro.props;
+---
+
+<div class="pb-bar">
+  <nav class="pb-crumbs" aria-label="Repository">
+    <a href="/pebble/">Pebble</a><span aria-hidden="true">/</span><a
+      href="/pebble/repos/">Repositories</a
+    >{
+      tab && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={`${repo.base}/`} class="pb-repo">
+            {repo.name}
+          </a>
+        </>
+      )
+    }
+    <span class="pb-badge pb-demo">Demo · fictional sample · read-only</span>
+  </nav>
+  {
+    tab && (
+      <nav class="pb-tabs" aria-label="Repository views">
+        <a
+          href={`${repo.base}/`}
+          aria-current={tab === "files" ? "page" : undefined}
+        >
+          Files
+        </a>
+        <a
+          href={`${repo.base}/commits/`}
+          aria-current={tab === "history" ? "page" : undefined}
+        >
+          History
+        </a>
+      </nav>
+    )
+  }
+</div>

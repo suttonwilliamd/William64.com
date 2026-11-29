@@ -1,0 +1,41 @@
+---
+import Layout from "../../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../../components/pebble/RepoBar.astro";
+import { repo, commitUrl } from "../../../../lib/pebble";
+const list = [...repo.commits].reverse();
+---
+
+<Layout
+  title={`History · ${repo.name} · Pebble demo | William64.com`}
+  description={`Every commit of the fictional demo repository ${repo.name}, newest first.`}
+>
+  <RepoBar tab="history" />
+  <h1>History <span class="pb-meta">{repo.commits.length} commits</span></h1>
+  <p class="pb-note">Fictional demo history, newest first.</p>
+  <table class="pb-table">
+    <thead>
+      <tr>
+        <th scope="col">Commit</th><th scope="col" class="pb-num">Changes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        list.map((c) => (
+          <tr>
+            <td>
+              <a class="pb-subject" href={commitUrl(c.short)}>
+                {c.subject}
+              </a>
+              <div class="pb-meta">
+                {c.author} · {c.when} · <code>{c.short}</code>
+              </div>
+            </td>
+            <td class="pb-num">
+              {c.changes.length} file{c.changes.length === 1 ? "" : "s"}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Layout>

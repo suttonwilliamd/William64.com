@@ -1,0 +1,39 @@
+---
+import Layout from "../../../../layouts/BaseLayout.astro";
+import RepoBar from "../../../../components/pebble/RepoBar.astro";
+import TreeTable from "../../../../components/pebble/TreeTable.astro";
+import { repo, latest, commitUrl, size, bytes } from "../../../../lib/pebble";
+const head = latest();
+const total = Object.values(head.snapshot).reduce((n, s) => n + bytes(s), 0);
+---
+
+<Layout
+  title={`${repo.name} · Pebble demo | William64.com`}
+  description={repo.description}
+>
+  <RepoBar tab="files" />
+  <h1>{repo.name}</h1>
+  <p class="pb-note">{repo.description}</p>
+  <p class="pb-box">
+    <strong>Demo data.</strong> This repository, its author, dates and commit
+    history are fictional and were written for this page. The demo IDs are
+    SHA-256 hashes of the sample content, not IDs from a real Pebble store.
+  </p>
+  <ul class="pb-stats" aria-label="Repository at a glance">
+    <li>{repo.commits.length} commits</li>
+    <li>{Object.keys(head.snapshot).length} files</li>
+    <li>{size(total)} at the latest commit</li>
+    <li>first commit {repo.commits[0].when}</li>
+  </ul>
+  <section class="pb-latest" aria-label="Latest commit">
+    <a class="pb-subject" href={commitUrl(head.short)}>{head.subject}</a>
+    <div class="pb-meta">
+      {head.author} · {head.when} · <code>{head.short}</code>
+    </div>
+  </section>
+  <TreeTable commit={head} />
+  <section class="pb-readme" aria-labelledby="readme-heading">
+    <h2 id="readme-heading">README.md</h2>
+    <pre>{head.snapshot["README.md"]}</pre>
+  </section>
+</Layout>
