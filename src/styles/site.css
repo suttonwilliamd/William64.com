@@ -705,6 +705,12 @@ summary::marker {
   border-radius: var(--radius);
   background: var(--surface);
 }
+.pb-bar ~ h1,
+.pb-commit h1 {
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
 .pb-crumbs {
   display: flex;
   flex-wrap: wrap;
