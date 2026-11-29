@@ -152,6 +152,25 @@ Release hazards found:
 - Cloudflare caches 404s (default three minutes). Do not request a new asset's
   public URL before it is published.
 
+### Pebble release (2026-11-29)
+
+`/pebble/` (what the measured native build does, the 2026-11-27 Pebble-vs-Git
+results, goals labelled as goals) and `/pebble/repos/`, a static, script-free
+browser over the fictional `demo-garden-log` sample in `src/data/pebble/`,
+computed at build time. The homepage links to both from `#pebble` using only
+existing classes. Do not add real repository data, other projects' snapshots,
+bundles or images here without a separate review.
+
+Live became `aaron-20261129T062552Z-pebble-b704ca4-on-neon-1b1c744`: a
+server-side copy of the Neon Lantern release plus the Pebble pages, a
+`pebble.<hash>.css` (live CSS plus the `pb-` rules) and the homepage (live bytes
+plus only the Pebble section). The other 38 live files matched exactly. Roll back
+to `aaron-20261125T223859Z-neon-lantern-1b1c744-on-ee73fdec`. The sitemap was
+left unchanged, so it does not yet list the Pebble pages.
+
+Test files run serially (`--test-concurrency=1`): each disposable build shares
+`node_modules/.astro` through its junction, and parallel builds raced on it.
+
 ### Recovery and discovery verification (2026-10-31)
 
 - `npm ci --no-audit --no-fund` and one `npm run build` completed on Windows;
